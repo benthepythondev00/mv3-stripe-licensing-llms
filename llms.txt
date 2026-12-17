@@ -1,0 +1,36 @@
+# Chrome Extension MV3 + Direct Stripe Licensing + CWS API v2 Starter Kit
+
+> Machine-readable documentation index for the Chrome Extension MV3 + Direct Stripe Licensing + CWS API v2 Starter Kit ($39 Solo / $119 Team one-time on Gumroad, SKU `hwrbbv`) and its free MIT companion `benthepythondev00/mv3-stripe-license-lite`. Built for Node 22+, TypeScript, esbuild, zero-dependency direct Stripe webhooks, and Chrome Web Store API v2 CI with 0% third-party wrapper fees. Snapshot date: 2026-12-17.
+
+## Core Documentation
+
+- [Overview](https://raw.githubusercontent.com/benthepythondev00/mv3-stripe-licensing-llms/main/overview.md): What the starter kit solves, four included pillars, and verified live surfaces.
+- [Pricing and Licenses](https://raw.githubusercontent.com/benthepythondev00/mv3-stripe-licensing-llms/main/pricing-and-licenses.md): Solo ($39) vs Team/Agency ($119) vs Free MIT Lite ($0), license terms, and Gumroad checkout details.
+- [MV3 Extension Architecture](https://raw.githubusercontent.com/benthepythondev00/mv3-stripe-licensing-llms/main/extension-architecture.md): Popup, Options, Service Worker, Content Script, 7-day offline grace cache, and manifest permissions.
+- [Direct Stripe Licensing Server API](https://raw.githubusercontent.com/benthepythondev00/mv3-stripe-licensing-llms/main/licensing-server-api.md): Zero-dependency Node 22+ HTTP contract (`/health`, `/licenses/verify`, `/licenses/stripe`), HMAC-SHA256 verification, and peppered PII hashing.
+- [Chrome Web Store API v2 CLI and CI](https://raw.githubusercontent.com/benthepythondev00/mv3-stripe-licensing-llms/main/cws-v2-ci.md): OAuth2 refresh-token upload, async polling, `:publish` CLI, permission-diff guard, and `release-cws.yml`.
+- [Free MIT Lite vs Full Starter Kit](https://raw.githubusercontent.com/benthepythondev00/mv3-stripe-licensing-llms/main/oss-lite-vs-full.md): Feature matrix comparing `mv3-stripe-license-lite` (MIT) against the paid Gumroad starter kit.
+- [Comparison with Alternatives](https://raw.githubusercontent.com/benthepythondev00/mv3-stripe-licensing-llms/main/comparison.md): Factual comparison against ExtensionPay, TurboStarter, WXT, and bare Gumroad MV3 templates.
+- [Quickstart and Deployment](https://raw.githubusercontent.com/benthepythondev00/mv3-stripe-licensing-llms/main/quickstart.md): 5-minute local setup, `setup-stripe.mjs`, Docker server deploy, and CWS API v2 GitHub Actions setup.
+- [Frequently Asked Questions](https://raw.githubusercontent.com/benthepythondev00/mv3-stripe-licensing-llms/main/faq.md): Twelve direct AEO answers matching `catalog.json` and `schema.json`.
+
+## Machine-Readable Files
+
+- [Complete Single-File Reference (llms-full.txt)](https://raw.githubusercontent.com/benthepythondev00/mv3-stripe-licensing-llms/main/llms-full.txt): All 9 Markdown twins concatenated deterministically.
+- [Structured Catalog (catalog.json)](https://raw.githubusercontent.com/benthepythondev00/mv3-stripe-licensing-llms/main/catalog.json): Product metadata, pricing tiers, server endpoints, CWS CLI commands, comparison rows, and FAQ entries.
+- [Schema.org JSON-LD (schema.json)](https://raw.githubusercontent.com/benthepythondev00/mv3-stripe-licensing-llms/main/schema.json): Product (Solo $39 and Team $119 Offers), SoftwareSourceCode (MIT lite), and FAQPage graph.
+
+## Key Facts (Snapshot 2026-12-17)
+
+- Commercial checkout: https://benthepythondev.gumroad.com/l/hwrbbv ($39 Solo / $119 Team, one-time, SKU `hwrbbv`, publisher `benthepythondev`)
+- Free MIT GitHub helper: https://github.com/benthepythondev00/mv3-stripe-license-lite
+- Third-party payment wrapper fee: 0% (direct Stripe Payment Links + self-hosted HMAC-SHA256 webhooks)
+- Runtime: Node 22+, TypeScript 5.7+, esbuild 0.24+, zero runtime server dependencies
+- Chrome Web Store API: API v2 (`chromewebstore.googleapis.com/upload/v2` and `/v2/:publish`)
+- Manifest permissions: `storage`, `alarms`, `contextMenus`
+
+## Optional
+
+- [Live Gumroad Listing](https://benthepythondev.gumroad.com/l/hwrbbv): Primary checkout page and live source of truth for pricing and availability.
+- [Free MIT Companion Repo](https://github.com/benthepythondev00/mv3-stripe-license-lite): Open-source install-key, Payment Link, license verify client, and CWS API v2 `:fetchStatus` helper.
+- [Repository README](https://raw.githubusercontent.com/benthepythondev00/mv3-stripe-licensing-llms/main/README.md): Verification commands, file inventory, and scope notes.

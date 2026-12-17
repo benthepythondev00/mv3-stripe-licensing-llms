@@ -1,0 +1,152 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Product",
+      "@id": "https://benthepythondev.gumroad.com/l/hwrbbv#product",
+      "name": "Chrome Extension MV3 + Direct Stripe Licensing + CWS API v2 Starter Kit",
+      "description": "Commercial TypeScript starter kit for building and monetizing Chrome Manifest V3 extensions with direct Stripe Payment Links, a zero-dependency Node 22+ HMAC-SHA256 licensing server, Chrome Web Store API v2 GitHub Actions CI, and Vitest plus Playwright E2E tests.",
+      "url": "https://benthepythondev.gumroad.com/l/hwrbbv",
+      "image": "https://public-files.gumroad.com/y4iazfer95t6dg6fou8oos4ik4q7",
+      "sku": "hwrbbv",
+      "brand": {
+        "@type": "Brand",
+        "name": "benthepythondev"
+      },
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Solo License (1 developer, unlimited extensions)",
+          "priceCurrency": "USD",
+          "price": "39.00",
+          "availability": "https://schema.org/InStock",
+          "url": "https://benthepythondev.gumroad.com/l/hwrbbv"
+        },
+        {
+          "@type": "Offer",
+          "name": "Team / Agency License (up to 10 developers, client projects)",
+          "priceCurrency": "USD",
+          "price": "119.00",
+          "availability": "https://schema.org/InStock",
+          "url": "https://benthepythondev.gumroad.com/l/hwrbbv"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://github.com/benthepythondev00/mv3-stripe-license-lite#software",
+      "name": "mv3-stripe-license-lite",
+      "description": "Free MIT-licensed TypeScript helper for Chrome Manifest V3 direct Stripe install-key licensing and Chrome Web Store API v2 status checks.",
+      "codeRepository": "https://github.com/benthepythondev00/mv3-stripe-license-lite",
+      "programmingLanguage": "TypeScript",
+      "runtimePlatform": "Chrome Manifest V3 / Node 22+",
+      "license": "https://opensource.org/licenses/MIT",
+      "author": {
+        "@type": "Person",
+        "name": "benthepythondev"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://github.com/benthepythondev00/mv3-stripe-licensing-llms#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is included in the Chrome Extension MV3 + Direct Stripe Licensing + CWS API v2 Starter Kit?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It packages four TypeScript pillars in one zip: a Manifest V3 Chrome extension (popup, options page, service worker, content script, 7-day offline grace cache), a zero-dependency Node 22+ Stripe webhook and license verification server with Dockerfile and setup-stripe.mjs, a Chrome Web Store API v2 upload/publish CLI with permission-diff guard and GitHub Actions workflow, and Vitest plus Playwright unpacked-extension E2E test suites."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does this starter kit require ExtensionPay or another 5% middleware?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Payments go straight to your own Stripe account via Stripe Payment Links (?client_reference_id=<installKey>) and your self-hosted Stripe webhook server. You pay only Stripe's standard processing fees with zero third-party wrapper cut."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much does the starter kit cost and what is the difference between Solo and Team licenses?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Both tiers are one-time purchases on Gumroad. Solo ($39) covers 1 individual developer building unlimited personal and commercial Chrome or Chromium extensions. Team / Agency ($119) covers up to 10 developers in one company, studio, or agency across unlimited internal and client extension projects."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it work after Google deprecated Chrome Web Store API v1 in October 2026?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Every upload, async status poll, and publish call in the included CLI and release-cws.yml GitHub Actions workflow targets the Chrome Web Store API v2 endpoints under chromewebstore.googleapis.com/upload/v2 and /v2/:publish."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What runtime and dependencies are required?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Node 22+ is required for TypeScript type stripping, tests, and the zero-dependency licensing server. Build and test devDependencies are TypeScript 5.7+, esbuild 0.24+, Vitest 2.1+, @types/chrome, and @types/node."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I inspect the client pattern before buying?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The companion free MIT repository benthepythondev00/mv3-stripe-license-lite on GitHub publishes the install-key generator, Stripe Payment Link helper, GET /licenses/verify client, and Chrome Web Store API v2 :fetchStatus reader."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does multi-device license restore work without user accounts or passwords?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Each install generates a random installKey passed to Stripe as client_reference_id. On a second browser or machine, the user enters their billing email in the extension popup, which calls POST /licenses/verify with the email and new installKey to bind and unlock Pro."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens if a paid user is offline or on a flight?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The MV3 extension stores verified license status in chrome.storage.local with a 7-day offline grace cache, so paid users stay unlocked during temporary network outages while chrome.alarms refreshes status in the background."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the self-hosted licensing server store raw buyer emails or PII?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Both buyer emails and install keys are hashed with peppered HMAC-SHA256 using your server's LICENSE_PEPPER secret before storage, so raw emails and install keys are not written to disk."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does the server handle canceled subscriptions and lifetime upgrades?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The webhook handler verifies raw-body HMAC-SHA256 Stripe signatures with timingSafeEqual and a 5-minute replay window, deduplicates event IDs, tracks active/trialing/past_due subscription states, and cleanly unlocks lifetime upgrades even after a prior subscription cancellation."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What Chrome permissions does the starter extension manifest request?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The starter manifest requests only three permissions: storage, alarms, and contextMenus, plus host_permissions for your licensing API origin. The CWS CLI also includes a permission-diff guard to flag unexpected permission additions before review."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I resell or open-source the starter kit itself?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Both Solo and Team licenses let you build and ship unlimited commercial extensions under your own brand, but neither permits reselling, redistributing, or publishing the starter kit itself as a competing boilerplate, template, or course asset."
+          }
+        }
+      ]
+    }
+  ]
+}

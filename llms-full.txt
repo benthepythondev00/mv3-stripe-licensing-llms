@@ -1,0 +1,350 @@
+# Chrome Extension MV3 + Direct Stripe Licensing + CWS API v2 Starter Kit (Full Reference)
+
+> Snapshot date: 2026-12-17. Commercial checkout: https://benthepythondev.gumroad.com/l/hwrbbv. Free MIT helper: https://github.com/benthepythondev00/mv3-stripe-license-lite.
+
+---
+<!-- source: overview.md -->
+
+# Overview: Chrome Extension MV3 + Direct Stripe Licensing + CWS API v2 Starter Kit
+
+> The Chrome Extension MV3 + Direct Stripe Licensing + CWS API v2 Starter Kit is a one-time commercial TypeScript codebase ($39 Solo / $119 Team on Gumroad) for shipping monetized Manifest V3 Chrome extensions with direct Stripe Payment Links, a zero-dependency Node 22+ licensing server, and Chrome Web Store API v2 CI, with 0% third-party wrapper fees.
+
+Snapshot date: 2026-12-17. Live source of truth: [Gumroad listing (`hwrbbv`)](https://benthepythondev.gumroad.com/l/hwrbbv).
+
+## What problem this starter kit solves
+
+Most Chrome extension templates stop at a popup and `manifest.json`. Shipping a paid extension still requires four production pieces:
+
+1. Ephemeral Manifest V3 service-worker state management and an offline grace cache so paid users stay unlocked during outages.
+2. Direct Stripe checkout and webhook handling without paying a 5% ongoing revenue cut to third-party extension payment wrappers.
+3. Multi-device license restore by billing email without building user accounts or passwords.
+4. Automated Chrome Web Store API v2 uploads and submissions after Google retired Chrome Web Store API v1 in October 2026.
+
+## Four included pillars
+
+| Pillar | Folder | Key capabilities |
+| --- | --- | --- |
+| Manifest V3 Extension | `extension/` | TypeScript + esbuild, Popup (Free/Pro + checkout + email restore), Options (`chrome.storage.sync`), Service Worker (`chrome.alarms` + badge sync + context menus), Content Script, 7-day offline grace cache |
+| Direct Stripe Licensing Server | `server/` | Zero-dependency Node 22+ TypeScript server, raw-body HMAC-SHA256 webhook verification (`timingSafeEqual`, 5-minute replay window), event deduplication, peppered HMAC-SHA256 email/key hashing, rate limiting, `setup-stripe.mjs`, `Dockerfile` |
+| Chrome Web Store API v2 CI | `cws/` | CLI (`status`, `bump`, `upload`, `publish`) targeting `chromewebstore.googleapis.com/upload/v2` and `:publish`, OAuth2 refresh-token exchange, async upload polling, permission-diff guard, `release-cws.yml` GitHub Actions workflow |
+| Automated Test Suites | `*/tests/` and `e2e/` | Vitest unit and HTTP contract tests plus Playwright unpacked Chrome extension E2E test runner |
+
+## Verified live surfaces
+
+- **Commercial checkout (Gumroad):** [https://benthepythondev.gumroad.com/l/hwrbbv](https://benthepythondev.gumroad.com/l/hwrbbv) ($39 Solo / $119 Team, one-time purchase, SKU `hwrbbv`, publisher `benthepythondev`)
+- **Free MIT GitHub helper:** [https://github.com/benthepythondev00/mv3-stripe-license-lite](https://github.com/benthepythondev00/mv3-stripe-license-lite) (inspect the install-key, Payment Link, verify client, and CWS API v2 `:fetchStatus` pattern before buying)
+- **Machine-readable index:** [llms.txt](https://raw.githubusercontent.com/benthepythondev00/mv3-stripe-licensing-llms/main/llms.txt)
+
+---
+<!-- source: pricing-and-licenses.md -->
+
+# Pricing and Commercial Licenses
+
+> The Chrome Extension MV3 + Direct Stripe Licensing + CWS API v2 Starter Kit is sold as a one-time purchase on Gumroad at $39 USD (Solo License, 1 developer) or $119 USD (Team / Agency License, up to 10 developers). A free MIT-licensed helper repository (`mv3-stripe-license-lite`) is available on GitHub.
+
+Snapshot date: 2026-12-17. Verify live pricing and terms at [https://benthepythondev.gumroad.com/l/hwrbbv](https://benthepythondev.gumroad.com/l/hwrbbv).
+
+## Pricing tiers
+
+| Tier | Price (USD) | Billing | Developers | Extension projects | Client work | Checkout / Repo |
+| --- | --- | --- | --- | --- | --- | --- |
+| Solo License | $39.00 | One-time | 1 individual developer | Unlimited personal and commercial | No | [Gumroad (`hwrbbv`)](https://benthepythondev.gumroad.com/l/hwrbbv) |
+| Team / Agency License | $119.00 | One-time | Up to 10 developers in one org | Unlimited internal and client | Yes | [Gumroad (`hwrbbv`)](https://benthepythondev.gumroad.com/l/hwrbbv) |
+| `mv3-stripe-license-lite` | $0.00 | Free (MIT) | Unlimited | Unlimited | Yes | [GitHub](https://github.com/benthepythondev00/mv3-stripe-license-lite) |
+
+## What you may and may not do
+
+### Solo License ($39 one-time)
+
+- **May:** Build and ship unlimited commercial or personal Chrome and Chromium extensions under your own brand; modify and deploy the extension code, licensing server, and CI workflows on your own infrastructure.
+- **May not:** Resell, redistribute, or publish the starter kit itself (or a derivative boilerplate) as a template, course asset, or open-source starter kit; share the license across multiple developers in an organization.
+
+### Team / Agency License ($119 one-time)
+
+- **May:** Use the starter kit across unlimited internal products and client Chrome and Chromium extension projects; share the codebase in private company repositories with up to 10 developers; deploy the licensing server and CWS API v2 CI pipelines for client deliveries.
+- **May not:** Resell, redistribute, or publish the starter kit itself as a competing boilerplate, template, or public repository.
+
+## Checkout, Merchant of Record, and refund policy
+
+- **Checkout:** Processed via Gumroad (`hwrbbv`), one-time payment (`is_recurring_billing: false`), instant ZIP download (`chrome-mv3-stripe-cws-starter-kit-v1.0.0.zip`).
+- **Ongoing fees:** $0 recurring kit fee and 0% third-party extension payment wrapper fee. You pay only Stripe's standard processing fees on your own Stripe account.
+- **Refund policy:** As of 2026-12-17, no explicit refund policy is configured on the Gumroad listing (`refund_policy: null`). Check the live Gumroad page before buying.
+
+---
+<!-- source: extension-architecture.md -->
+
+# Manifest V3 Extension Architecture
+
+> The included `extension/` package is a TypeScript + esbuild Manifest V3 Chrome extension with Popup, Options, ephemeral-safe Service Worker, Content Script, `chrome.alarms` background license refresh, and a 7-day offline grace cache, requesting only three permissions (`storage`, `alarms`, `contextMenus`).
+
+Snapshot date: 2026-12-17.
+
+## Manifest permissions
+
+From `starter-kit/extension/manifest.json`:
+
+- `manifest_version`: `3`
+- `permissions`: `["storage", "alarms", "contextMenus"]`
+- `host_permissions`: `["http://127.0.0.1/*", "https://api.example.com/*"]` (replace with your deployed licensing API origin before release)
+- `background`: ES module service worker (`service-worker.js`, `"type": "module"`)
+- `options_ui`: `options.html` (`open_in_tab: true`)
+- `content_scripts`: `content.js` running at `document_idle`
+
+## Core surfaces and licensing flow
+
+1. **Install key generation:** On first run, the extension creates a cryptographically random URL-safe install key (16 to 200 characters) stored in `chrome.storage.local`.
+2. **Popup UI (Free and Pro states):** Displays current license status, opens direct Stripe Payment Links with `?client_reference_id=<installKey>`, and includes a billing-email restore form for unlocking Pro on additional devices.
+3. **Options page:** Persists user preferences in `chrome.storage.sync`.
+4. **Ephemeral-safe background service worker:** Uses `chrome.alarms` (never in-memory timers that vanish when MV3 suspends the worker) to refresh license status, sync the toolbar action badge, and register context menus.
+5. **7-day offline grace cache:** Verified Pro responses are cached in `chrome.storage.local` with a timestamp so paid users remain unlocked for up to 7 days when offline, on flights, or behind restrictive networks.
+6. **Build output:** `npm run build:extension` compiles TypeScript with `esbuild` into `extension/dist`, ready to load unpacked in `chrome://extensions` or package via `npm run zip:extension`.
+
+---
+<!-- source: licensing-server-api.md -->
+
+# Direct Stripe Licensing Server API
+
+> The `server/` package is a zero-dependency Node 22+ TypeScript HTTP server that verifies Stripe webhooks via raw-body HMAC-SHA256, stores only peppered hashes of buyer emails and install keys, and serves `/health`, `/licenses/verify`, and `/licenses/stripe` with per-IP rate limiting.
+
+Snapshot date: 2026-12-17.
+
+## HTTP endpoints
+
+| Method | Path | Purpose | Success response |
+| --- | --- | --- | --- |
+| `GET` | `/health` | Liveness check for container or reverse proxy probes | `200 {"ok":true,"service":"mv3-stripe-licensing"}` |
+| `GET` | `/licenses/verify?product=<slug>&key=<installKey>` | Check whether an install key has an active license | `200 {"active":true,"plan":"monthly"|"lifetime"}` or `{"active":false}` |
+| `POST` | `/licenses/verify` | Restore a license by buyer email and optionally bind a new `installKey` | `200 {"active":true,"plan":...}` or `{"active":false}` (`400` if invalid JSON or missing fields) |
+| `POST` | `/licenses/stripe` | Stripe webhook receiver (`Stripe-Signature` header verified on raw body) | `200 {"received":true}` (or `{"received":true,"duplicate":true}` for replayed event IDs) |
+
+All JSON endpoints return `Cache-Control: no-store` and CORS headers (`GET, POST, OPTIONS`). `POST /licenses/verify` and `GET /licenses/verify` enforce a per-IP sliding-window rate limiter (default 60 requests per 60 seconds, returning `429 {"error":"Rate limit exceeded"}`).
+
+## Security and privacy controls
+
+- **Raw-body webhook verification:** Checks `Stripe-Signature` using HMAC-SHA256 and `crypto.timingSafeEqual` with a 5-minute timestamp replay window (`401` on invalid or stale signatures).
+- **Event deduplication:** Tracks processed Stripe event IDs so duplicate webhook deliveries are idempotent.
+- **No raw PII on disk:** Buyer emails and install keys are hashed with peppered HMAC-SHA256 (`LICENSE_PEPPER`) before writing to `LICENSE_DB_PATH` (default `data/licenses.json`).
+- **Subscription and lifetime state handling:** Treats Stripe subscription statuses `active`, `trialing`, and `past_due` as live; cleanly handles cancellations and canceled-subscription-to-lifetime upgrades without locking out upgraded buyers.
+- **Payload cap:** Rejects request bodies larger than 256 KB.
+
+## One-command Stripe provisioning
+
+`server/scripts/setup-stripe.mjs` (`npm run stripe:setup`) creates your Stripe Product, monthly and lifetime Prices, Payment Links, and Webhook endpoint using `STRIPE_SECRET_KEY`, `PUBLIC_BASE_URL`, `STRIPE_PRODUCT_NAME`, `MONTHLY_PRICE_CENTS`, and `LIFETIME_PRICE_CENTS`.
+
+---
+<!-- source: cws-v2-ci.md -->
+
+# Chrome Web Store API v2 CLI and GitHub Actions CI
+
+> After Google deprecated Chrome Web Store API v1 in October 2026, legacy upload scripts broke. This starter kit includes a TypeScript CLI and GitHub Actions workflow built directly on Chrome Web Store API v2 (`chromewebstore.googleapis.com/upload/v2` and `/v2/:publish`) with OAuth2 refresh-token auth, async upload polling, and a manifest permission-diff guard.
+
+Snapshot date: 2026-12-17.
+
+## CLI commands
+
+Entrypoint: `starter-kit/cws/src/cli.ts` (run with Node 22+ `--experimental-strip-types`).
+
+| Command | Script | What it does |
+| --- | --- | --- |
+| `status` | `npm run cws:status` | Exchanges OAuth2 refresh token and calls `:fetchStatus` to print published and pending item versions |
+| `bump [manifestPath]` | `node --experimental-strip-types cws/src/cli.ts bump` | Increments the patch version in `extension/manifest.json` |
+| `upload <zipPath>` | `node --experimental-strip-types cws/src/cli.ts upload <zip>` | Uploads a built extension zip via `chromewebstore.googleapis.com/upload/v2` and polls async upload status until complete |
+| `publish <zipPath>` | `npm run cws:publish -- <zip>` | Uploads via API v2, polls until ready, and calls `:publish` (`DEFAULT_PUBLISH`) to submit for review |
+
+## Required environment variables (GitHub Actions secrets)
+
+- `CWS_CLIENT_ID`: Google Cloud Desktop OAuth client ID
+- `CWS_CLIENT_SECRET`: Google Cloud Desktop OAuth client secret
+- `CWS_REFRESH_TOKEN`: OAuth2 refresh token authorized with scope `https://www.googleapis.com/auth/chromewebstore`
+- `CWS_PUBLISHER_ID`: Chrome Web Store publisher ID
+- `CWS_ITEM_ID`: Chrome Web Store extension item ID
+
+## Permission-diff guard and release workflow
+
+- **Permission-diff guard:** Compares manifest permissions against the expected baseline before submission so unintended new permissions do not trigger surprise Chrome Web Store manual review delays.
+- **GitHub Actions (`cws/.github/workflows/release-cws.yml`):** Tag-triggered workflow (for example pushing `v1.0.1`) that runs TypeScript typecheck, Vitest tests, extension zip packaging, API v2 upload, and store submission automatically.
+
+---
+<!-- source: oss-lite-vs-full.md -->
+
+# Free MIT Lite vs Full Commercial Starter Kit
+
+> Developers can test the direct-Stripe install-key pattern and Chrome Web Store API v2 status reader for free using the MIT-licensed `benthepythondev00/mv3-stripe-license-lite` repository on GitHub before deciding whether to buy the full $39 Solo / $119 Team starter kit on Gumroad.
+
+Snapshot date: 2026-12-17.
+
+## What `mv3-stripe-license-lite` exports (Free MIT)
+
+Repository: [https://github.com/benthepythondev00/mv3-stripe-license-lite](https://github.com/benthepythondev00/mv3-stripe-license-lite)
+
+- `createInstallKey()`: Generates a cryptographically random Stripe-safe `client_reference_id` per browser profile.
+- `buildStripePaymentLink(url, installKey)`: Appends `?client_reference_id=<installKey>` to any Stripe Payment Link.
+- `checkInstallLicense(serverUrl, productKey, installKey)`: Calls your `GET /licenses/verify` endpoint.
+- `fetchCwsV2Status(publisherId, itemId, accessToken)`: Reads published and pending versions from Chrome Web Store API v2 (`:fetchStatus`).
+
+## Capability matrix
+
+| Capability | `mv3-stripe-license-lite` (Free MIT) | Full Starter Kit ($39 Solo / $119 Team) |
+| --- | --- | --- |
+| Install key + Stripe Payment Link URL helper | Included | Included |
+| Chrome Web Store API v2 `:fetchStatus` reader | Included | Included |
+| Complete MV3 extension (Popup, Options, Service Worker, Content Script, 7-day offline grace cache) | Not included | Included |
+| Zero-dependency Node 22+ Stripe webhook & licensing server (HMAC-SHA256, replay guard, dedup, peppered PII hashing, email restore, rate limiting, Dockerfile) | Not included | Included |
+| One-command Stripe provisioning script (`setup-stripe.mjs`) | Not included | Included |
+| Full CWS API v2 upload, async polling, `:publish` CLI, permission-diff guard, and GitHub Actions workflow | Not included | Included |
+| Playwright unpacked Chrome extension E2E test suite + Vitest HTTP contract tests | Not included | Included |
+| License | MIT | Commercial ($39 Solo / $119 Team up to 10 devs) |
+
+Full starter kit checkout: [https://benthepythondev.gumroad.com/l/hwrbbv](https://benthepythondev.gumroad.com/l/hwrbbv).
+
+---
+<!-- source: comparison.md -->
+
+# Comparison with Alternatives
+
+> This starter kit sits between bare $19 HTML/JS MV3 templates (which omit billing, tests, and CI) and $149 to $219 multi-platform SaaS bundles, while avoiding ExtensionPay's ongoing 5% transaction cut on top of Stripe.
+
+Snapshot date: 2026-12-17. Competitor pricing and features below are cited from the product's 2026-12-01 listing research snapshot; verify current pricing and terms directly at each vendor before deciding.
+
+## Side-by-side matrix
+
+| Option | Pricing | Third-party tx fee | Chrome Web Store API v2 CI | Tests included | Notes |
+| --- | --- | --- | --- | --- | --- |
+| MV3 + Direct Stripe + CWS Starter Kit (this product) | $39 Solo / $119 Team one-time | 0% (direct Stripe only) | Included (CLI + permission-diff guard + GitHub Actions) | Vitest unit/contract + Playwright unpacked extension E2E | Verified on live Gumroad listing `hwrbbv` on 2026-12-17 |
+| `mv3-stripe-license-lite` (companion free MIT repo) | $0 (MIT) | 0% (direct Stripe only) | `:fetchStatus` reader only | Lite unit tests | Good way to inspect the client pattern first |
+| ExtensionPay | 5% of gross revenue on top of Stripe | 5% ongoing cut | Not included | Not a starter kit | Fast drop-in, but 5% compounds on every sale; verify at extensionpay.com |
+| TurboStarter | $149 to $219 one-time | 0% | Not focused on CWS API v2 CLI | Multi-platform SaaS/mobile/extension bundle | Heavy stack if you only need a Chrome extension; verify at turbostarter.dev |
+| WXT | $0 (MIT framework) | N/A (no billing) | Framework build/submit tooling; no Stripe server | Framework-level | Strong extension framework, but you still build Stripe licensing yourself; verify at wxt.dev |
+| Bare Gumroad MV3 HTML/JS boilerplates | $19+ one-time | N/A (no billing) | Not included | Typically none | Popup/options scaffold only |
+
+## Break-even math vs a 5% wrapper fee
+
+At $39 one-time for the Solo License, a developer breaks even against a 5% third-party transaction wrapper after $780 in gross extension sales ($780 * 5% = $39). Every dollar after $780 stays in your own Stripe account minus Stripe's standard processing fees.
+
+---
+<!-- source: quickstart.md -->
+
+# Quickstart and Production Deployment
+
+> You can typecheck, test, and load the unpacked Manifest V3 extension locally in under 5 minutes on Node 22+, then provision Stripe Products, Payment Links, and Webhooks in one command and deploy the zero-dependency licensing server via Docker.
+
+Snapshot date: 2026-12-17.
+
+## Prerequisites
+
+- Node.js 22+ (`@types/node ^22.10.0`, native TypeScript type stripping)
+- A Stripe account (for direct Payment Links and webhooks)
+- Docker (optional, for deploying the licensing server)
+- A Google Cloud Desktop OAuth client with Chrome Web Store API enabled (for automated CWS API v2 publishing)
+
+## 1. Local build and test (5 minutes)
+
+After downloading and unzipping the starter kit from [Gumroad (`hwrbbv`)](https://benthepythondev.gumroad.com/l/hwrbbv):
+
+```bash
+npm install
+npm run typecheck
+npm test
+npm run build:extension
+```
+
+Load `extension/dist` as an unpacked extension in `chrome://extensions` with Developer mode enabled.
+
+## 2. Run the licensing server locally
+
+```bash
+cp .env.example .env
+# Set STRIPE_WEBHOOK_SECRET and LICENSE_PEPPER
+npm run server:dev
+curl http://127.0.0.1:8787/health
+```
+
+Expected response: `{"ok":true,"service":"mv3-stripe-licensing"}`.
+
+## 3. Provision Stripe Products, Payment Links, and Webhook
+
+```bash
+STRIPE_SECRET_KEY=sk_live_... \
+PUBLIC_BASE_URL=https://api.yourdomain.com \
+STRIPE_PRODUCT_NAME="Your Extension Pro" \
+MONTHLY_PRICE_CENTS=499 \
+LIFETIME_PRICE_CENTS=2900 \
+npm run stripe:setup
+```
+
+Copy the returned `monthlyPaymentLink` and `lifetimePaymentLink` into `extension/src/shared/config.ts`, and save the webhook signing secret to `STRIPE_WEBHOOK_SECRET` in `.env` (`chmod 600 .env`).
+
+## 4. Deploy the licensing server with Docker
+
+```bash
+docker build -f server/Dockerfile -t mv3-license-server .
+docker run -d --name mv3-license-server \
+  -p 8787:8787 \
+  --env-file .env \
+  -v $(pwd)/data:/app/data \
+  mv3-license-server
+```
+
+## 5. Enable Chrome Web Store API v2 GitHub Actions CI
+
+1. Enable the Chrome Web Store API in Google Cloud Console and create a Desktop OAuth client.
+2. Authorize with scope `https://www.googleapis.com/auth/chromewebstore` and save the refresh token.
+3. Add `CWS_CLIENT_ID`, `CWS_CLIENT_SECRET`, `CWS_REFRESH_TOKEN`, `CWS_PUBLISHER_ID`, and `CWS_ITEM_ID` to your GitHub repository secrets.
+4. Copy `cws/.github/workflows/release-cws.yml` to `.github/workflows/release-cws.yml` and push a version tag (such as `v1.0.1`) to build, test, upload via API v2, and submit automatically.
+
+---
+<!-- source: faq.md -->
+
+# Frequently Asked Questions
+
+> Direct answers to the 12 most common questions about the Chrome Extension MV3 + Direct Stripe Licensing + CWS API v2 Starter Kit, matching `catalog.json` and `schema.json` verbatim.
+
+Snapshot date: 2026-12-17.
+
+## What is included in the Chrome Extension MV3 + Direct Stripe Licensing + CWS API v2 Starter Kit?
+
+It packages four TypeScript pillars in one zip: a Manifest V3 Chrome extension (popup, options page, service worker, content script, 7-day offline grace cache), a zero-dependency Node 22+ Stripe webhook and license verification server with Dockerfile and setup-stripe.mjs, a Chrome Web Store API v2 upload/publish CLI with permission-diff guard and GitHub Actions workflow, and Vitest plus Playwright unpacked-extension E2E test suites.
+
+## Does this starter kit require ExtensionPay or another 5% middleware?
+
+No. Payments go straight to your own Stripe account via Stripe Payment Links (?client_reference_id=<installKey>) and your self-hosted Stripe webhook server. You pay only Stripe's standard processing fees with zero third-party wrapper cut.
+
+## How much does the starter kit cost and what is the difference between Solo and Team licenses?
+
+Both tiers are one-time purchases on Gumroad. Solo ($39) covers 1 individual developer building unlimited personal and commercial Chrome or Chromium extensions. Team / Agency ($119) covers up to 10 developers in one company, studio, or agency across unlimited internal and client extension projects.
+
+## Does it work after Google deprecated Chrome Web Store API v1 in October 2026?
+
+Yes. Every upload, async status poll, and publish call in the included CLI and release-cws.yml GitHub Actions workflow targets the Chrome Web Store API v2 endpoints under chromewebstore.googleapis.com/upload/v2 and /v2/:publish.
+
+## What runtime and dependencies are required?
+
+Node 22+ is required for TypeScript type stripping, tests, and the zero-dependency licensing server. Build and test devDependencies are TypeScript 5.7+, esbuild 0.24+, Vitest 2.1+, @types/chrome, and @types/node.
+
+## Can I inspect the client pattern before buying?
+
+Yes. The companion free MIT repository benthepythondev00/mv3-stripe-license-lite on GitHub publishes the install-key generator, Stripe Payment Link helper, GET /licenses/verify client, and Chrome Web Store API v2 :fetchStatus reader.
+
+## How does multi-device license restore work without user accounts or passwords?
+
+Each install generates a random installKey passed to Stripe as client_reference_id. On a second browser or machine, the user enters their billing email in the extension popup, which calls POST /licenses/verify with the email and new installKey to bind and unlock Pro.
+
+## What happens if a paid user is offline or on a flight?
+
+The MV3 extension stores verified license status in chrome.storage.local with a 7-day offline grace cache, so paid users stay unlocked during temporary network outages while chrome.alarms refreshes status in the background.
+
+## Does the self-hosted licensing server store raw buyer emails or PII?
+
+No. Both buyer emails and install keys are hashed with peppered HMAC-SHA256 using your server's LICENSE_PEPPER secret before storage, so raw emails and install keys are not written to disk.
+
+## How does the server handle canceled subscriptions and lifetime upgrades?
+
+The webhook handler verifies raw-body HMAC-SHA256 Stripe signatures with timingSafeEqual and a 5-minute replay window, deduplicates event IDs, tracks active/trialing/past_due subscription states, and cleanly unlocks lifetime upgrades even after a prior subscription cancellation.
+
+## What Chrome permissions does the starter extension manifest request?
+
+The starter manifest requests only three permissions: storage, alarms, and contextMenus, plus host_permissions for your licensing API origin. The CWS CLI also includes a permission-diff guard to flag unexpected permission additions before review.
+
+## Can I resell or open-source the starter kit itself?
+
+No. Both Solo and Team licenses let you build and ship unlimited commercial extensions under your own brand, but neither permits reselling, redistributing, or publishing the starter kit itself as a competing boilerplate, template, or course asset.
